@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Set file timestamps from EXIF (JPG, Panasonic RW2)",
   "main": "dist-electron/electron/main.js",
-  "author": "",
+  "author": "infester86 <infester86@users.noreply.github.com>",
   "license": "MIT",
   "scripts": {
     "dev": "concurrently -k \"tsc -p tsconfig.electron.json --watch\" \"vite\" \"wait-on http://127.0.0.1:5173 dist-electron/electron/main.js && cross-env NODE_ENV=development VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
@@ -69,6 +69,7 @@
       ]
     },
     "linux": {
+      "maintainer": "infester86 <infester86@users.noreply.github.com>",
       "target": [
         "AppImage",
         "deb"
