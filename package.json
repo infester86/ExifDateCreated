@@ -1,0 +1,83 @@
+{
+  "name": "exif-date-created",
+  "version": "1.0.0",
+  "description": "Set file timestamps from EXIF (JPG, Panasonic RW2)",
+  "main": "dist-electron/electron/main.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently -k \"tsc -p tsconfig.electron.json --watch\" \"vite\" \"wait-on http://127.0.0.1:5173 dist-electron/electron/main.js && cross-env NODE_ENV=development VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "npm run build:renderer && npm run build:electron",
+    "preview": "vite preview",
+    "pack": "npm run build && electron-builder --dir",
+    "dist": "npm run build && electron-builder",
+    "test:smoke": "node scripts/smoke-exif.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "exiftool-vendored": "^35.20.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.11",
+    "@tanstack/react-virtual": "^3.11.2",
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.1.2",
+    "cross-env": "^10.0.0",
+    "electron": "^42.0.0",
+    "electron-builder": "^26.8.1",
+    "postcss": "^8.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.11",
+    "typescript": "^6.0.0",
+    "vite": "^8.0.11",
+    "vitest": "^3.2.4",
+    "wait-on": "^9.0.0"
+  },
+  "build": {
+    "appId": "com.exifdatecreated.app",
+    "productName": "EXIF Date Created",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json",
+      "!dist-electron/**/*.map"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/exiftool-vendored.*/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.photography",
+      "target": [
+        "dmg"
+      ]
+    },
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Graphics"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

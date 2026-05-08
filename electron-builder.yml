@@ -1,0 +1,3 @@
+# Supplemental config; primary build config lives in package.json "build"
+appId: com.exifdatecreated.app
+productName: EXIF Date Created
